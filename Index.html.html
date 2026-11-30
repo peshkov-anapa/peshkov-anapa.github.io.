@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пешков — Стрит-кафе у моря | Анапа, ул. Горького, 9а</title>
+    <!-- Подключение шрифтов Montserrat и Pacifico для фирменной эстетики -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,900&family=Pacifico&display=swap" rel="stylesheet">
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            deep: '#111c26',
+                            dark: '#16222c',
+                            navy: '#1b2b38',
+                            mint: '#2ec8b6',
+                            mintLight: '#4de1d0',
+                            mintGlow: '#7af2e4',
+                            mintDark: '#1d9a8b'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif']
+                    },
+                    animation: {
+                        'ticker': 'ticker 34s linear infinite',
+                        'float': 'float 6s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        ticker: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Глубокий морской фон сайта с мягкими бирюзовыми отблесками */
+        html, body {
+            background-color: #111c26;
+            background-image:
+                radial-gradient(circle at 15% 18%, rgba(46, 200, 182, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 85% 32%, rgba(77, 225, 208, 0.12) 0%, transparent 48%),
+                radial-gradient(circle at 25% 68%, rgba(46, 200, 182, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 80% 85%, rgba(29, 154, 139, 0.15) 0%, transparent 48%),
+                linear-gradient(160deg, #16222c 0%, #111c26 55%, #0d161e 100%);
+            background-attachment: fixed;
+            color: #f4fcfb;
+            overflow-x: clip;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Интерактивный Canvas пузырьков на заднем плане */
+        #bgCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Сбалансированное бирюзовое матовое стекло (Turquoise Frosted Glassmorphism) */
+        .turquoise-glass {
+            background:
+                radial-gradient(circle at top left, rgba(255, 255, 255, 0.08) 0%, transparent 55%),
+                linear-gradient(145deg, rgba(46, 200, 182, 0.15) 0%, rgba(27, 43, 56, 0.55) 100%);
+            backdrop-filter: blur(18px) saturate(145%);
+            -webkit-backdrop-filter: blur(18px) saturate(145%);
+            border: 1px solid rgba(46, 200, 182, 0.28);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.16),
+                0 10px 28px rgba(7, 15, 22, 0.38);
+        }
+
+        /* Усиленное матовое стекло для шапки, закреплённой строки категорий, плеера и модальных окон */
+        .turquoise-glass-strong {
+            background:
+                radial-gradient(circle at top left, rgba(46, 200, 182, 0.12) 0%, transparent 60%),
+                linear-gradient(145deg, rgba(22, 34, 44, 0.88) 0%, rgba(46, 200, 182, 0.18) 100%);
+            backdrop-filter: blur(22px) saturate(155%);
+            -webkit-backdrop-filter: blur(22px) saturate(155%);
+            border: 1px solid rgba(46, 200, 182, 0.34);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                0 14px 34px rgba(6, 13, 20, 0.48);
+        }
+
+        /* Карточки меню с плавным свечением при наведении */
+        .menu-card {
+            transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+        }
+        .menu-card:hover {
+            transform: translateY(-4px);
+            background:
+                radial-gradient(circle at top left, rgba(255, 255, 255, 0.12) 0%, transparent 60%),
+                linear-gradient(145deg, rgba(46, 200, 182, 0.22) 0%, rgba(27, 43, 56, 0.65) 100%);
+            border-color: rgba(77, 225, 208, 0.55);
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.26),
+                0 16px 36px rgba(6, 15, 22, 0.48),
+                0 0 22px rgba(46, 200, 182, 0.25);
+        }
+
+        /* Подсветка найденного текста в поисковике */
+        mark.search-hl {
+            background: rgba(46, 200, 182, 0.35);
+            color: #ffffff;
+            padding: 0 3px;
+            border-radius: 4px;
+            border-bottom: 1.5px solid #4de1d0;
+        }
+
+        /* Анимация прикосновения / клика (Ripple Effect) */
+        .click-ripple {
+            position: fixed;
+            border-radius: 50%;
+            border: 2px solid rgba(77, 225, 208, 0.8);
+            background: radial-gradient(circle, rgba(46, 200, 182, 0.35) 0%, rgba(46, 200, 182, 0) 70%);
+            transform: scale(0);
+            pointer-events: none;
+            animation: rippleAnim 0.75s ease-out forwards;
+            z-index: 9999;
+        }
+
+        @keyframes rippleAnim {
+            0% {
+                transform: scale(0);
+                opacity: 0.9;
+            }
+            100% {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Скрытие скроллбара для горизонтальной ленты категорий */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Закреплённая полоса категорий */
+        .sticky-category-bar {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 4.5rem;
+            z-index: 45;
+        }
+        @media (min-width: 640px) {
+            .sticky-category-bar {
+                top: 5rem;
+            }
+        }
+
+        .category-pill {
+            cursor: pointer;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        /* Анимированные полоски эквалайзера Deep House (122 BPM) */
+        .eq-bar {
+            width: 3px;
+            background: linear-gradient(to top, #2ec8b6, #7af2e4);
+            border-radius: 2px;
+            animation: eqBounce 0.49s ease-in-out infinite alternate;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.14s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.28s; }
+        .eq-bar:nth-child(4) { animation-delay: 0.08s; }
+        .paused .eq-bar {
+            animation-play-state: paused;
+            height: 4px !important;
+        }
+
+        @keyframes eqBounce {
+            0% { height: 4px; }
+            100% { height: 18px; }
+        }
+
+        /* Анимация мигания точки кафе на интерактивной карте */
+        @keyframes cafePing {
+            0% { transform: scale(0.7); opacity: 0.95; }
+            75%, 100% { transform: scale(2.6); opacity: 0; }
+        }
+        @keyframes cafeGlow {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px #2ec8b6); }
+            50% { transform: scale(1.22); filter: drop-shadow(0 0 16px #4de1d0); }
+        }
+        .map-cafe-ping {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: cafePing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+        .map-cafe-core {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: cafeGlow 1.8s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-mint selection:text-brand-navy">
+
+    <!-- ИНТЕРАКТИВНЫЙ ФОНОВЫЙ CANVAS (МОРСКИЕ ПУЗЫРЬКИ И БЛИКИ) -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- ВЕРХНЯЯ БЕГУЩАЯ СТРОКА (MARQUEE TICKER) -->
+    <div class="relative z-30 bg-[#0d161e]/90 text-brand-mintLight text-xs md:text-sm font-semibold tracking-wider py-2 overflow-hidden border-b border-brand-mint/30 backdrop-blur-md">
+        <div class="flex whitespace-nowrap animate-ticker items-center">
+            <span class="mx-6 flex items-center gap-2">🌊 СТРИТ-КАФЕ «ПЕШКОВ» — АНАПА, УЛ. ГОРЬКОГО, 9А</span>
+            <span class="text-white/40">•</span>
+            <span class="mx-6 flex items-center gap-2">☕ АВТОРСКИЕ ЗАВТРАКИ КАЖДЫЙ ДЕНЬ С 8:00 ДО 12:00</span>
+            <span class="text-white/40">•</span>
+            <span class="mx-6 flex items-center gap-2">🦐 СВЕЖАЯ ЧЕРНОМОРСКАЯ БАРАБУЛЯ, РАПАНЫ И ХАМСА</span>
+            <span class="text-white/40">•</span>
+            <span class="mx-6 flex items-center gap-2">🎧 АТМОСФЕРНЫЙ DEEP HOUSE У МОРЯ</span>
+            <span class="text-white/40">•</span>
+            <span class="mx-6 flex items-center gap-2">🥟 ДОМАШНИЕ ПЕЛЬМЕНИ И ВАРЕНИКИ РУЧНОЙ ЛЕПКИ</span>
+            <span class="text-white/40">•</span>
+            <!-- Дубль для бесшовной прокрутки -->
+            <span class="mx-6 flex items-center gap-2">🌊 СТРИТ-КАФЕ «ПЕШКОВ» — АНАПА, УЛ. ГОРЬКОГО, 9А</span>
+            <span class="text-white/40">•</span>
+            <span class="mx-6 flex items-center gap-2">☕ АВТОРСКИЕ ЗАВТРАКИ КАЖДЫЙ ДЕНЬ С 8:00 ДО 12:00</span>
+            <span class="text-white/40">•</span>
+            <span class="mx-6 flex items-center gap-2">🦐 СВЕЖАЯ ЧЕРНОМОРСКАЯ БАРАБУЛЯ, РАПАНЫ И ХАМСА</span>
+            <span class="text-white/40">•</span>
+            <span class="mx-6 flex items-center gap-2">🎧 АТМОСФЕРНЫЙ DEEP HOUSE У МОРЯ</span>
+            <span class="text-white/40">•</span>
+            <span class="mx-6 flex items-center gap-2">🥟 ДОМАШНИЕ ПЕЛЬМЕНИ И ВАРЕНИКИ РУЧНОЙ ЛЕПКИ</span>
+        </div>
+    </div>
+
+    <!-- ГЛАВНАЯ НАВИГАЦИЯ (STICKY HEADER) -->
+    <header class="sticky top-0 z-50 turquoise-glass-strong border-b border-brand-mint/30 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between gap-2 sm:gap-4 py-2">
+            <!-- Фирменный круглый SVG-логотип «Пешков кафе» -->
+            <a href="#" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+                <div class="w-11 h-11 sm:w-14 sm:h-14 shrink-0 transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_0_10px_rgba(46,200,182,0.4)]">
+                    <svg viewBox="0 0 200 200" class="w-full h-full">
+                        <circle cx="100" cy="100" r="98" fill="#2ec8b6" />
+                        <circle cx="100" cy="100" r="88" fill="#1b2b38" />
+                        <path d="M 12,118 Q 34,103 56,118 T 100,118 T 144,118 T 188,118 A 88,88 0 0,1 100,188 A 88,88 0 0,1 12,118 Z" fill="#2ec8b6" />
+                        <text x="100" y="93" text-anchor="middle" fill="#2ec8b6" font-family="'Pacifico', cursive, sans-serif" font-size="34" font-weight="bold" letter-spacing="0.5">Пешков</text>
+                        <line x1="88" y1="99" x2="108" y2="99" stroke="#2ec8b6" stroke-width="3.5" stroke-linecap="round" />
+                        <text x="100" y="146" text-anchor="middle" fill="#1b2b38" font-family="'Montserrat', sans-serif" font-size="16" font-weight="900" font-style="italic" letter-spacing="2">кафе</text>
+                    </svg>
+                </div>
+                <div class="flex flex-col min-w-0">
+                    <span class="text-white font-extrabold text-base sm:text-xl leading-none tracking-tight truncate">Пешков</span>
+                    <span class="text-[10px] sm:text-xs font-semibold text-brand-mintLight uppercase tracking-wider mt-1 truncate">Анапа • Горького, 9а</span>
+                </div>
+            </a>
+
+            <!-- Контакты, Соцсети и Корзина -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                <!-- Телефон -->
+                <a href="tel:+79528268522"
+                   class="flex items-center gap-2 px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl bg-brand-mint/20 hover:bg-brand-mint text-white hover:text-brand-navy border border-brand-mint/45 font-bold text-xs sm:text-sm transition-all active:scale-95"
+                   title="Позвонить в кафе Пешков">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                    </svg>
+                    <span class="hidden lg:inline">+7 (952) 826-85-22</span>
+                </a>
+
+                <!-- ВКонтакте -->
+                <a href="https://vk.ru/peshkov.street" target="_blank" rel="noopener noreferrer"
+                   class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#0077FF]/85 hover:bg-[#0077FF] text-white flex items-center justify-center shadow-sm transition-transform hover:scale-105 active:scale-95 border border-white/15"
+                   title="Мы ВКонтакте: vk.ru/peshkov.street" aria-label="ВКонтакте">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/>
+                    </svg>
+                </a>
+
+                <!-- Telegram -->
+                <a href="https://t.me/+79528268522" target="_blank" rel="noopener noreferrer"
+                   class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#229ED9]/85 hover:bg-[#229ED9] text-white flex items-center justify-center shadow-sm transition-transform hover:scale-105 active:scale-95 border border-white/15"
+                   title="Написать нам в Telegram" aria-label="Telegram">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                </a>
+
+                <!-- Яндекс Карты -->
+                <a href="https://yandex.ru/maps/1107/anapa/?ll=37.319587%2C44.897791&mode=search&oid=31337648784&ol=biz&z=14" target="_blank" rel="noopener noreferrer"
+                   class="hidden md:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-brand-mint/25 text-white text-xs font-semibold border border-brand-mint/30 transition-all">
+                    <span class="text-red-400 font-black">Я</span> Карты
+                </a>
+
+                <!-- Кнопка Корзины -->
+                <button id="cartToggleBtn" onclick="toggleCart()"
+                        class="relative flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2 rounded-xl bg-brand-mint hover:bg-brand-mintLight text-brand-navy font-bold text-xs sm:text-sm shadow-lg shadow-brand-mint/25 transition-all active:scale-95">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    </svg>
+                    <span class="hidden sm:inline">Заказ</span>
+                    <span id="cartCountBadge" class="bg-brand-navy text-brand-mint text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ГЛАВНЫЙ БАННЕР / HERO SECTION -->
+    <section class="relative z-10 pt-5 pb-8 sm:pt-8 sm:pb-12 lg:py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="turquoise-glass rounded-3xl p-6 sm:p-10 lg:p-14 text-white relative overflow-hidden">
+            <!-- Фоновые бирюзовые блики под стеклом -->
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-mint/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-brand-mintLight/15 rounded-full blur-2xl pointer-events-none"></div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+                <!-- Левая текстовая колонка -->
+                <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-mint/15 border border-brand-mint/40 text-brand-mintLight text-xs font-bold uppercase tracking-wider mx-auto lg:mx-0">
+                        <span class="w-2 h-2 rounded-full bg-brand-mint animate-ping"></span>
+                        Анапа • ул. Горького, 9а
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12]">
+                        Вкус Черноморья в ритме <span class="text-brand-mint">«Пешков»</span>
+                    </h1>
+
+                    <p class="text-white/85 text-sm sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Уютное стрит-кафе в самом сердце Анапы: авторские завтраки с 8:00, свежайшая жареная барабуля, рапаны в сливочном соусе, бургеры, пицца и пельмени ручной лепки.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a href="#menu-section"
+                           class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-brand-mint hover:bg-brand-mintLight text-brand-navy font-extrabold text-sm sm:text-base shadow-lg shadow-brand-mint/25 transition-all hover:-translate-y-0.5 text-center">
+                            Смотреть меню
+                        </a>
+                        <a href="tel:+79528268522"
+                           class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-brand-mint/20 border border-brand-mint/35 text-white font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4 text-brand-mint" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            Позвонить
+                        </a>
+                        <a href="https://yandex.ru/maps/1107/anapa/?ll=37.319587%2C44.897791&mode=search&oid=31337648784&ol=biz&z=14" target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-brand-mint/20 border border-brand-mint/35 text-white font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-red-500 text-white text-xs font-black flex items-center justify-center">Я</span>
+                            Яндекс Карты
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Правая визуальная колонка с логотипом -->
+                <div class="lg:col-span-5 flex items-center justify-center">
+                    <div class="relative w-52 h-52 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full turquoise-glass p-3 flex items-center justify-center animate-float shadow-[0_0_40px_rgba(46,200,182,0.28)]">
+                        <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-2xl">
+                            <circle cx="100" cy="100" r="98" fill="#2ec8b6" />
+                            <circle cx="100" cy="100" r="88" fill="#1b2b38" />
+                            <path d="M 12,118 Q 34,103 56,118 T 100,118 T 144,118 T 188,118 A 88,88 0 0,1 100,188 A 88,88 0 0,1 12,118 Z" fill="#2ec8b6" />
+                            <text x="100" y="93" text-anchor="middle" fill="#2ec8b6" font-family="'Pacifico', cursive, sans-serif" font-size="34" font-weight="bold" letter-spacing="0.5">Пешков</text>
+                            <line x1="88" y1="99" x2="108" y2="99" stroke="#2ec8b6" stroke-width="3.5" stroke-linecap="round" />
+                            <text x="100" y="146" text-anchor="middle" fill="#1b2b38" font-family="'Montserrat', sans-serif" font-size="16" font-weight="900" font-style="italic" letter-spacing="2">кафе</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВИЖНАЯ СТРОКА ВЫБОРА КАТЕГОРИЙ (STICKY CATEGORY BAR) -->
+    <div id="stickyCategoryWrapper" class="sticky-category-bar turquoise-glass-strong border-y border-brand-mint/30 py-2.5 sm:py-3 transition-all">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+                <!-- Кнопки категорий генерируются через JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- СЕКЦИЯ МЕНЮ -->
+    <main id="menu-section" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-12">
+        <!-- Поисковая строка и заголовок -->
+        <div class="turquoise-glass rounded-3xl p-5 sm:p-7 mb-7 space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 id="currentCategoryTitle" class="text-2xl sm:text-3xl font-black text-white tracking-tight">Все блюда меню</h2>
+                    <p id="currentCategorySubtitle" class="text-xs sm:text-sm text-brand-mintLight font-medium mt-1">Готовим из свежих кубанских и черноморских продуктов</p>
+                </div>
+
+                <!-- Умный живой поисковик блюд по названию -->
+                <div class="relative w-full md:w-96">
+                    <input type="text" id="menuSearchInput"
+                           placeholder="Поиск блюда (барабуля, сырники, рапаны)..."
+                           autocomplete="off"
+                           class="w-full pl-11 pr-10 py-3 rounded-2xl bg-[#111c26]/85 border border-brand-mint/40 text-sm text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-brand-mint focus:border-brand-mint transition-all shadow-inner">
+                    <svg class="w-4 h-4 text-brand-mint absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <button id="clearSearchBtn" type="button" onclick="clearMenuSearch()"
+                            class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-brand-mint/25 hover:bg-brand-mint text-white hover:text-brand-navy flex items-center justify-center text-xs font-bold transition-colors"
+                            title="Очистить поиск">✕</button>
+                </div>
+            </div>
+
+            <!-- Быстрые теги поиска и счётчик результатов -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-brand-mint/20">
+                <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                    <span class="text-white/55 font-medium mr-1">Часто ищут:</span>
+                    <button type="button" onclick="quickSearch('Барабуля')" class="px-2.5 py-1 rounded-lg bg-brand-mint/15 hover:bg-brand-mint/35 border border-brand-mint/30 text-brand-mintLight font-semibold transition-colors">Барабуля</button>
+                    <button type="button" onclick="quickSearch('Сырники')" class="px-2.5 py-1 rounded-lg bg-brand-mint/15 hover:bg-brand-mint/35 border border-brand-mint/30 text-brand-mintLight font-semibold transition-colors">Сырники</button>
+                    <button type="button" onclick="quickSearch('Рапаны')" class="px-2.5 py-1 rounded-lg bg-brand-mint/15 hover:bg-brand-mint/35 border border-brand-mint/30 text-brand-mintLight font-semibold transition-colors">Рапаны</button>
+                    <button type="button" onclick="quickSearch('Бургер')" class="px-2.5 py-1 rounded-lg bg-brand-mint/15 hover:bg-brand-mint/35 border border-brand-mint/30 text-brand-mintLight font-semibold transition-colors">Бургер</button>
+                    <button type="button" onclick="quickSearch('Пицца')" class="px-2.5 py-1 rounded-lg bg-brand-mint/15 hover:bg-brand-mint/35 border border-brand-mint/30 text-brand-mintLight font-semibold transition-colors">Пицца</button>
+                    <button type="button" onclick="quickSearch('Латте')" class="px-2.5 py-1 rounded-lg bg-brand-mint/15 hover:bg-brand-mint/35 border border-brand-mint/30 text-brand-mintLight font-semibold transition-colors">Латте</button>
+                </div>
+                <span id="searchCountInfo" class="text-xs font-semibold text-white/65"></span>
+            </div>
+        </div>
+
+        <!-- Сетка карточек меню -->
+        <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 items-stretch">
+            <!-- Карточки рендерятся через JS -->
+        </div>
+
+        <!-- Сообщение если ничего не найдено -->
+        <div id="emptySearchState" class="hidden turquoise-glass rounded-3xl text-center py-14 px-4 mt-4">
+            <div class="text-4xl mb-3">🍽️</div>
+            <h3 class="text-lg font-bold text-white">Ничего не найдено по вашему запросу</h3>
+            <p class="text-sm text-white/70 mt-1">Попробуйте изменить слово или выбрать категорию в верхней панели</p>
+            <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-brand-mint text-brand-navy text-sm font-bold hover:bg-brand-mintLight transition-colors">Показать всё меню</button>
+        </div>
+    </main>
+
+    <!-- БЛОК ОБ ОТЕЛЕ «АЛЬБАТРОС» И КАФЕ «ПЕШКОВ» (В НИЖНЕЙ ЧАСТИ ПЕРЕД КАРТОЙ) -->
+    <section class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+        <div class="turquoise-glass rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-brand-mint/20 border border-brand-mint/45 text-brand-mintLight text-xs font-bold uppercase tracking-wider">
+                        Отдых и гастрономия в одном месте
+                    </span>
+                    <h3 class="text-2xl sm:text-3xl font-black text-white leading-tight">
+                        Стрит-кафе «Пешков» работает при отеле <span class="text-brand-mint">«Альбатрос»</span>
+                    </h3>
+                    <p class="text-white/80 text-sm sm:text-base leading-relaxed">
+                        Планируете отдых в Анапе? Вы можете с комфортом разместиться в уютных номерах отеля «Альбатрос» на пересечении улиц Горького и Гребенской, а завтракать, обедать и ужинать прямо у нас в кафе «Пешков» — в паре минут ходьбы от моря и набережной.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="tel:+79528268522" class="px-5 py-3 rounded-xl bg-brand-mint text-brand-navy font-bold text-sm hover:bg-brand-mintLight transition-colors">
+                            Уточнить по размещению и столикам: +7 (952) 826-85-22
+                        </a>
+                        <a href="https://vk.ru/peshkov.street" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-[#0077FF]/85 hover:bg-[#0077FF] text-white font-bold text-sm transition-colors flex items-center gap-2">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/></svg>
+                            Мы ВКонтакте
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Правая колонка с контактами -->
+                <div class="lg:col-span-5 bg-[#111c26]/65 border border-brand-mint/30 rounded-2xl p-6 space-y-4">
+                    <div class="flex items-start gap-3">
+                        <span class="text-xl">📍</span>
+                        <div>
+                            <div class="text-xs font-bold uppercase text-brand-mint">Адрес</div>
+                            <div class="text-sm font-bold text-white">г. Анапа, ул. Горького, 9а</div>
+                            <div class="text-xs text-white/65">Пересечение ул. Горького и ул. Гребенской (отель «Альбатрос»)</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-xl">⏰</span>
+                        <div>
+                            <div class="text-xs font-bold uppercase text-brand-mint">Режим работы</div>
+                            <div class="text-sm font-bold text-white">Ежедневно с 08:00 до 23:00</div>
+                            <div class="text-xs text-white/65">Завтраки подаём с 08:00 до 12:00</div>
+                        </div>
+                    </div>
+                    <div class="pt-2">
+                        <a href="https://yandex.ru/maps/1107/anapa/?ll=37.319587%2C44.897791&mode=search&oid=31337648784&ol=biz&z=14" target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3 px-4 rounded-xl bg-brand-mint/20 hover:bg-brand-mint text-white hover:text-brand-navy border border-brand-mint/45 font-bold text-sm flex items-center justify-center gap-2 transition-all">
+                            <span class="w-5 h-5 rounded-full bg-red-500 text-white text-xs font-black flex items-center justify-center">Я</span>
+                            Открыть маршрут в Яндекс Картах
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ИНТЕРАКТИВНАЯ КАРТА КВАРТАЛА (ПЕРЕСЕЧЕНИЕ УЛ. ГОРЬКОГО И УЛ. ГРЕБЕНСКОЙ) -->
+    <section id="location-map-section" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+        <div class="turquoise-glass rounded-3xl p-5 sm:p-8 lg:p-10 overflow-hidden">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-mint/20 border border-brand-mint/45 text-brand-mintLight text-xs font-bold uppercase tracking-wider mb-2">
+                        <span class="w-2 h-2 rounded-full bg-brand-mint animate-ping"></span>
+                        Интерактивная схема квартала
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white">Пересечение ул. Горького и ул. Гребенской</h2>
+                    <p class="text-xs sm:text-sm text-white/75 mt-1">На углу стоит отель «Альбатрос», а прямо под ним находится стрит-кафе «Пешков»</p>
+                </div>
+
+                <!-- Переключатель режима карты (Схема квартала / Яндекс.Карты) -->
+                <div class="flex items-center gap-2 bg-[#111c26]/75 p-1.5 rounded-2xl border border-brand-mint/30 self-start md:self-auto">
+                    <button id="btnModeScheme" onclick="setMapView('scheme')" class="px-3.5 py-2 rounded-xl bg-brand-mint text-brand-navy font-bold text-xs sm:text-sm transition-all">
+                        🗺️ Схема квартала
+                    </button>
+                    <button id="btnModeYandex" onclick="setMapView('yandex')" class="px-3.5 py-2 rounded-xl text-white/80 hover:text-white font-semibold text-xs sm:text-sm transition-all">
+                        📍 Яндекс.Карты
+                    </button>
+                </div>
+            </div>
+
+            <!-- РЕЖИМ 1: ИНТЕРАКТИВНАЯ SVG-СХЕМА ПЕРЕСЕЧЕНИЯ УЛ. ГОРЬКОГО И УЛ. ГРЕБЕНСКОЙ -->
+            <div id="schemeMapContainer" class="relative rounded-2xl overflow-hidden border border-brand-mint/35 bg-[#12202c] shadow-2xl">
+                <!-- Панель управления масштабом карты -->
+                <div class="absolute top-3 right-3 z-20 flex flex-col gap-1.5">
+                    <button onclick="zoomMap(0.18)" class="w-9 h-9 rounded-xl turquoise-glass-strong hover:bg-brand-mint text-white hover:text-brand-navy font-bold text-lg flex items-center justify-center transition-colors" title="Приблизить">+</button>
+                    <button onclick="zoomMap(-0.18)" class="w-9 h-9 rounded-xl turquoise-glass-strong hover:bg-brand-mint text-white hover:text-brand-navy font-bold text-lg flex items-center justify-center transition-colors" title="Отдалить">−</button>
+                    <button onclick="resetMapTransform()" class="w-9 h-9 rounded-xl turquoise-glass-strong hover:bg-brand-mint text-white hover:text-brand-navy text-xs font-bold flex items-center justify-center transition-colors" title="Сбросить масштаб">◎</button>
+                </div>
+
+                <!-- Всплывающая карточка выбранного объекта на карте -->
+                <div id="mapInfoCard" class="absolute bottom-3 left-3 right-3 sm:right-auto sm:w-96 z-20 turquoise-glass-strong rounded-2xl p-4 border border-brand-mint/45 shadow-xl transition-all">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <span id="mapInfoIcon" class="w-9 h-9 rounded-xl bg-brand-mint text-brand-navy font-black flex items-center justify-center text-lg shrink-0">☕</span>
+                            <div>
+                                <div id="mapInfoBadge" class="text-[10px] font-bold uppercase tracking-wider text-brand-mintLight">Мигающая точка • Кафе</div>
+                                <h4 id="mapInfoTitle" class="text-sm sm:text-base font-black text-white">Стрит-кафе «Пешков»</h4>
+                            </div>
+                        </div>
+                        <a href="https://yandex.ru/maps/1107/anapa/?ll=37.319587%2C44.897791&mode=search&oid=31337648784&ol=biz&z=14" target="_blank" rel="noopener noreferrer"
+                           class="px-2.5 py-1.5 rounded-lg bg-brand-mint text-brand-navy text-xs font-extrabold hover:bg-brand-mintLight transition-colors shrink-0">
+                            Маршрут ↗
+                        </a>
+                    </div>
+                    <p id="mapInfoDesc" class="text-xs text-white/80 mt-2 leading-relaxed">
+                        г. Анапа, ул. Горького, 9а — расположено прямо под отелем «Альбатрос» на пересечении с ул. Гребенской.
+                    </p>
+                </div>
+
+                <!-- Интерактивное полотно карты с поддержкой перетаскивания и зума -->
+                <div id="interactiveMapViewport" class="w-full h-[420px] sm:h-[480px] cursor-grab active:cursor-grabbing select-none touch-none overflow-hidden relative">
+                    <svg id="anapaQuarterSvg" viewBox="0 0 920 560" class="w-full h-full object-cover transition-transform duration-150 ease-out" style="transform-origin: center center;">
+                        <defs>
+                            <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(46, 200, 182, 0.08)" stroke-width="1"/>
+                            </pattern>
+                            <radialGradient id="cafeBeaconGrad" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#4de1d0" stop-opacity="0.95"/>
+                                <stop offset="55%" stop-color="#2ec8b6" stop-opacity="0.45"/>
+                                <stop offset="100%" stop-color="#2ec8b6" stop-opacity="0"/>
+                            </radialGradient>
+                            <filter id="glowStrong" x="-40%" y="-40%" width="180%" height="180%">
+                                <feGaussianBlur stdDeviation="5" result="blur"/>
+                                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                            </filter>
+                        </defs>
+
+                        <!-- Фон квартала -->
+                        <rect width="920" height="560" fill="#101d28"/>
+                        <rect width="920" height="560" fill="url(#mapGrid)"/>
+
+                        <!-- Парковые зелёные зоны курорта -->
+                        <rect x="40" y="345" width="340" height="175" rx="24" fill="rgba(29, 154, 139, 0.12)" stroke="rgba(46, 200, 182, 0.25)" stroke-dasharray="6 4"/>
+                        <text x="210" y="438" text-anchor="middle" fill="#4de1d0" opacity="0.55" font-size="13" font-weight="700" letter-spacing="2">КУРОРТНАЯ ЗОНА • К МОРЮ</text>
+
+                        <rect x="555" y="345" width="325" height="175" rx="24" fill="rgba(27, 43, 56, 0.55)" stroke="rgba(46, 200, 182, 0.2)"/>
+                        <text x="718" y="438" text-anchor="middle" fill="#ffffff" opacity="0.35" font-size="12" font-weight="700" letter-spacing="1.5">ЦЕНТР АНАПЫ</text>
+
+                        <!-- ГОРИЗОНТАЛЬНАЯ УЛИЦА ГОРЬКОГО -->
+                        <rect x="0" y="232" width="920" height="84" fill="#1b2c3b"/>
+                        <line x1="0" y1="232" x2="920" y2="232" stroke="#2ec8b6" stroke-width="2" stroke-opacity="0.55"/>
+                        <line x1="0" y1="316" x2="920" y2="316" stroke="#2ec8b6" stroke-width="2" stroke-opacity="0.55"/>
+                        <line x1="0" y1="274" x2="920" y2="274" stroke="#ffffff" stroke-width="2" stroke-dasharray="18 14" stroke-opacity="0.35"/>
+
+                        <!-- ВЕРТИКАЛЬНАЯ УЛИЦА ГРЕБЕНСКАЯ -->
+                        <rect x="415" y="0" width="84" height="560" fill="#1b2c3b"/>
+                        <line x1="415" y1="0" x2="415" y2="560" stroke="#2ec8b6" stroke-width="2" stroke-opacity="0.55"/>
+                        <line x1="499" y1="0" x2="499" y2="560" stroke="#2ec8b6" stroke-width="2" stroke-opacity="0.55"/>
+                        <line x1="457" y1="0" x2="457" y2="560" stroke="#ffffff" stroke-width="2" stroke-dasharray="18 14" stroke-opacity="0.35"/>
+
+                        <!-- Перекрёсток (пересечение ул. Горького и ул. Гребенской) -->
+                        <rect x="416" y="233" width="82" height="82" fill="#213547"/>
+                        <!-- Пешеходные переходы («зебра») -->
+                        <g fill="#ffffff" opacity="0.28">
+                            <rect x="394" y="242" width="14" height="6" rx="1"/>
+                            <rect x="394" y="254" width="14" height="6" rx="1"/>
+                            <rect x="394" y="266" width="14" height="6" rx="1"/>
+                            <rect x="394" y="278" width="14" height="6" rx="1"/>
+                            <rect x="394" y="290" width="14" height="6" rx="1"/>
+                            <rect x="394" y="302" width="14" height="6" rx="1"/>
+
+                            <rect x="424" y="212" width="6" height="14" rx="1"/>
+                            <rect x="436" y="212" width="6" height="14" rx="1"/>
+                            <rect x="448" y="212" width="6" height="14" rx="1"/>
+                            <rect x="460" y="212" width="6" height="14" rx="1"/>
+                            <rect x="472" y="212" width="6" height="14" rx="1"/>
+                            <rect x="484" y="212" width="6" height="14" rx="1"/>
+                        </g>
+
+                        <!-- Подписи улиц -->
+                        <text x="195" y="268" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800" letter-spacing="3">УЛ. ГОРЬКОГО</text>
+                        <text x="195" y="295" text-anchor="middle" fill="#4de1d0" font-size="11" font-weight="700">← К Центральному пляжу и морю • 5 мин</text>
+
+                        <text x="720" y="279" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800" letter-spacing="3">УЛ. ГОРЬКОГО</text>
+
+                        <text x="457" y="105" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800" letter-spacing="3" transform="rotate(-90 457 105)">УЛ. ГРЕБЕНСКАЯ</text>
+                        <text x="457" y="455" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800" letter-spacing="3" transform="rotate(-90 457 455)">УЛ. ГРЕБЕНСКАЯ</text>
+
+                        <!-- ОТЕЛЬ «АЛЬБАТРОС» НА ПЕРЕСЕЧЕНИИ (УГЛОВОЕ ЗДАНИЕ) -->
+                        <g class="cursor-pointer group" onclick="selectMapPoint('hotel')">
+                            <rect x="530" y="42" width="290" height="118" rx="18" fill="#1e3446" stroke="#4de1d0" stroke-width="2.5"/>
+                            <rect x="542" y="54" width="266" height="94" rx="12" fill="rgba(46, 200, 182, 0.14)"/>
+                            <text x="675" y="92" text-anchor="middle" fill="#7af2e4" font-size="12" font-weight="800" letter-spacing="1.5">ОТЕЛЬ</text>
+                            <text x="675" y="120" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900" letter-spacing="1">«АЛЬБАТРОС»</text>
+                            <text x="675" y="140" text-anchor="middle" fill="#ffffff" opacity="0.7" font-size="11" font-weight="600">ул. Горького / ул. Гребенская</text>
+                        </g>
+
+                        <!-- КАФЕ «ПЕШКОВ СТРИТ» ПРЯМО ПОД ОТЕЛЕМ «АЛЬБАТРОС» -->
+                        <g class="cursor-pointer" onclick="selectMapPoint('cafe')">
+                            <!-- Соединительный контур фасада под отелем -->
+                            <rect x="548" y="166" width="254" height="54" rx="14" fill="#162836" stroke="#2ec8b6" stroke-width="2.5" filter="url(#glowStrong)"/>
+                            <text x="692" y="191" text-anchor="middle" fill="#2ec8b6" font-size="15" font-weight="900">КАФЕ «ПЕШКОВ СТРИТ»</text>
+                            <text x="692" y="209" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">ул. Горького, 9а • Прямо под отелем</text>
+
+                            <!-- МИГАЮЩАЯ ИНТЕРАКТИВНАЯ ТОЧКА КАФЕ «ПЕШКОВ» -->
+                            <circle cx="582" cy="193" r="34" fill="url(#cafeBeaconGrad)" class="map-cafe-ping"/>
+                            <circle cx="582" cy="193" r="22" fill="none" stroke="#4de1d0" stroke-width="2.5" class="map-cafe-ping" style="animation-delay: 0.45s;"/>
+                            <circle cx="582" cy="193" r="10" fill="#2ec8b6" stroke="#ffffff" stroke-width="3" class="map-cafe-core"/>
+                            <circle cx="582" cy="193" r="4" fill="#111c26"/>
+
+                            <!-- Выноска «МЫ ЗДЕСЬ!» -->
+                            <g transform="translate(505, 134)">
+                                <rect x="0" y="0" width="92" height="26" rx="8" fill="#2ec8b6"/>
+                                <polygon points="68,26 78,26 74,35" fill="#2ec8b6"/>
+                                <text x="46" y="17" text-anchor="middle" fill="#111c26" font-size="11" font-weight="900">МЫ ЗДЕСЬ!</text>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- РЕЖИМ 2: ЖИВОЙ ВИДЖЕТ ЯНДЕКС.КАРТ -->
+            <div id="yandexMapContainer" class="hidden rounded-2xl overflow-hidden border border-brand-mint/40 bg-[#111c26] shadow-2xl">
+                <iframe src="https://yandex.ru/map-widget/v1/?ll=37.319587%2C44.897791&mode=search&oid=31337648784&ol=biz&z=16"
+                        width="100%" height="460" frameborder="0" allowfullscreen="true" class="w-full block"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ (FOOTER) -->
+    <footer class="relative z-10 border-t border-brand-mint/25 bg-[#0d161e]/90 backdrop-blur-xl pb-28 sm:pb-24 pt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <!-- Колонка 1 -->
+                <div class="sm:col-span-2 turquoise-glass rounded-3xl p-6 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 shrink-0">
+                            <svg viewBox="0 0 200 200" class="w-full h-full">
+                                <circle cx="100" cy="100" r="98" fill="#2ec8b6" />
+                                <circle cx="100" cy="100" r="88" fill="#1b2b38" />
+                                <path d="M 12,118 Q 34,103 56,118 T 100,118 T 144,118 T 188,118 A 88,88 0 0,1 100,188 A 88,88 0 0,1 12,118 Z" fill="#2ec8b6" />
+                                <text x="100" y="93" text-anchor="middle" fill="#2ec8b6" font-family="'Pacifico', cursive, sans-serif" font-size="34" font-weight="bold">Пешков</text>
+                                <line x1="88" y1="99" x2="108" y2="99" stroke="#2ec8b6" stroke-width="3.5" stroke-linecap="round" />
+                                <text x="100" y="146" text-anchor="middle" fill="#1b2b38" font-family="'Montserrat', sans-serif" font-size="16" font-weight="900" font-style="italic" letter-spacing="2">кафе</text>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-bold tracking-tight">Стрит-кафе «Пешков»</span>
+                    </div>
+                    <p class="text-sm text-white/75 leading-relaxed">
+                        г. Анапа, ул. Горького, 9а (пересечение с ул. Гребенской, при отеле «Альбатрос»). Свежие блюда, завтраки, черноморская кухня и атмосфера курортного отдыха.
+                    </p>
+                    <p class="text-xs text-white/50">
+                        Если у вас есть аллергия на какой-либо продукт, пожалуйста, сообщите об этом официанту при заказе.
+                    </p>
+                </div>
+
+                <!-- Колонка 2 -->
+                <div class="turquoise-glass rounded-3xl p-6 space-y-3">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-brand-mint">Связь и бронь</h4>
+                    <ul class="space-y-2.5 text-sm text-white/85">
+                        <li>
+                            <a href="tel:+79528268522" class="hover:text-brand-mint transition-colors font-bold flex items-center gap-2">
+                                📞 +7 (952) 826-85-22
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://vk.ru/peshkov.street" target="_blank" rel="noopener noreferrer" class="hover:text-brand-mint transition-colors flex items-center gap-2">
+                                <svg class="w-4 h-4 text-[#3b9aff]" viewBox="0 0 24 24" fill="currentColor"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/></svg>
+                                ВКонтакте: vk.ru/peshkov.street
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://t.me/+79528268522" target="_blank" rel="noopener noreferrer" class="hover:text-brand-mint transition-colors flex items-center gap-2">
+                                <svg class="w-4 h-4 text-[#29b6f6]" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                                Написать в Telegram
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://yandex.ru/maps/1107/anapa/?ll=37.319587%2C44.897791&mode=search&oid=31337648784&ol=biz&z=14" target="_blank" rel="noopener noreferrer" class="hover:text-brand-mint transition-colors flex items-center gap-2">
+                                📍 Мы на Яндекс Картах
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Колонка 3 -->
+                <div class="turquoise-glass rounded-3xl p-6 space-y-3">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-brand-mint">Разделы меню</h4>
+                    <ul class="space-y-2 text-sm text-white/75">
+                        <li><button onclick="selectCategoryFromFooter('breakfast')" class="hover:text-brand-mint transition-colors">Завтраки (8:00–12:00)</button></li>
+                        <li><button onclick="selectCategoryFromFooter('mains')" class="hover:text-brand-mint transition-colors">Основные блюда</button></li>
+                        <li><button onclick="selectCategoryFromFooter('burgers')" class="hover:text-brand-mint transition-colors">Бургеры и Пицца</button></li>
+                        <li><button onclick="selectCategoryFromFooter('frozen')" class="hover:text-brand-mint transition-colors">Полуфабрикаты ручной лепки</button></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-brand-mint/20 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-white/50 gap-2 text-center">
+                <span>© 2026 Стрит-кафе «Пешков» — г. Анапа, ул. Горького, 9а.</span>
+                <span>Интерактивное меню с атмосферой Deep House у моря</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ПЛАВАЮЩАЯ КНОПКА БЫСТРОГО ЗВОНКА ДЛЯ МОБИЛЬНЫХ -->
+    <a href="tel:+79528268522"
+       class="fixed bottom-20 right-4 z-40 sm:hidden w-12 h-12 rounded-full bg-brand-mint text-brand-navy shadow-lg shadow-brand-mint/40 flex items-center justify-center animate-bounce"
+       aria-label="Позвонить в кафе">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+        </svg>
+    </a>
+
+    <!-- ПЛАВАЮЩИЙ DEEP HOUSE ПЛЕЕР (122 BPM) -->
+    <div class="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-6 sm:bottom-5 z-40">
+        <div class="turquoise-glass-strong rounded-2xl p-2.5 sm:px-4 sm:py-3 flex items-center justify-between sm:justify-start gap-3">
+            <!-- Кнопка Play / Pause -->
+            <button id="musicPlayBtn" onclick="toggleDeepHouseMusic()"
+                    class="w-10 h-10 rounded-xl bg-brand-mint hover:bg-brand-mintLight text-brand-navy flex items-center justify-center shadow-md shadow-brand-mint/25 transition-all active:scale-90 shrink-0"
+                    aria-label="Включить или выключить Deep House">
+                <svg id="playIcon" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+                <svg id="pauseIcon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                </svg>
+            </button>
+
+            <!-- Инфо о треке -->
+            <div class="flex flex-col min-w-0">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-extrabold text-white truncate">Anapa Sunset Deep House</span>
+                    <span class="px-1.5 py-0.5 rounded bg-brand-mint/20 text-[9px] font-bold text-brand-mintLight uppercase">122 BPM</span>
+                </div>
+                <span id="musicStatusText" class="text-[11px] text-white/65 truncate">Нажмите Play для вайба</span>
+            </div>
+
+            <!-- Живой эквалайзер -->
+            <div id="eqVisualizer" class="paused flex items-end gap-1 h-5 px-1 shrink-0">
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО КОРЗИНЫ / ПРЕДЗАКАЗА -->
+    <div id="cartModal" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCart()" class="absolute inset-0 bg-brand-deep/75 backdrop-blur-sm transition-opacity"></div>
+
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md turquoise-glass-strong border-l border-brand-mint/35 shadow-2xl flex flex-col justify-between p-5 sm:p-6">
+            <div class="flex items-center justify-between border-b border-brand-mint/25 pb-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-brand-mint/20 border border-brand-mint/45 text-brand-mint flex items-center justify-center font-bold">🛍️</span>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-white">Ваш заказ</h3>
+                        <p class="text-xs text-white/65">Стрит-кафе «Пешков», Анапа</p>
+                    </div>
+                </div>
+                <button onclick="toggleCart()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center font-bold transition-colors">✕</button>
+            </div>
+
+            <div id="cartItemsList" class="flex-1 overflow-y-auto py-4 space-y-3"></div>
+
+            <div class="border-t border-brand-mint/25 pt-4 space-y-3">
+                <div class="flex items-center justify-between text-base font-extrabold text-white">
+                    <span>Итого:</span>
+                    <span id="cartTotalSum" class="text-xl text-brand-mint">0 ₽</span>
+                </div>
+                <input type="text" id="orderCommentInput" placeholder="Номер столика или комментарий (необязательно)"
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-[#111c26]/80 border border-brand-mint/35 text-sm text-white placeholder-white/45 focus:outline-none focus:ring-2 focus:ring-brand-mint">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <a href="tel:+79528268522"
+                       class="py-3 px-4 rounded-xl bg-white/10 hover:bg-brand-mint/20 border border-brand-mint/35 text-white text-xs sm:text-sm font-bold text-center transition-colors flex items-center justify-center gap-1.5">
+                        📞 Позвонить
+                    </a>
+                    <button onclick="submitDemoOrder()"
+                            class="py-3 px-4 rounded-xl bg-brand-mint hover:bg-brand-mintLight text-brand-navy text-xs sm:text-sm font-extrabold shadow-lg shadow-brand-mint/25 transition-all">
+                        Оформить заказ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ (TOAST) -->
+    <div id="toastNotification" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+        <div id="toastMessage" class="px-5 py-3 rounded-2xl turquoise-glass-strong text-white text-xs sm:text-sm font-bold shadow-xl border border-brand-mint/50">
+            Добавлено в заказ
+        </div>
+    </div>
+
+    <!-- СКРИПТЫ: МЕНЮ, УМНЫЙ ПОИСК, КАРТА, ПУЗЫРЬКИ, ЭФФЕКТ КАСАНИЯ, DEEP HOUSE -->
+    <script>
+        /* 1. КАТЕГОРИИ И ПОЛНЫЙ КАТАЛОГ МЕНЮ КАФЕ «ПЕШКОВ» (БЕЗ КАРПАЧЧО) */
+        const CATEGORIES = [
+            { id: 'all', name: 'Все блюда', icon: '🍽️', subtitle: 'Полное меню стрит-кафе «Пешков» в Анапе' },
+            { id: 'breakfast', name: 'Завтраки (8:00–12:00)', icon: '🍳', subtitle: 'Подаём каждое утро с 8:00 до 12:00 • Добавки к любому завтраку' },
+            { id: 'snacks', name: 'Закуски', icon: '🦐', subtitle: 'Черноморская хамса, креветки темпура и мини-чебуреки' },
+            { id: 'salads', name: 'Салаты', icon: '🥗', subtitle: 'Свежие овощи, хрустящие баклажаны с манго и морепродукты' },
+            { id: 'soups', name: 'Супы', icon: '🍲', subtitle: 'Наваристый борщ с пампушками, сливочная уха и грибной крем-суп' },
+            { id: 'mains', name: 'Основные блюда', icon: '🐟', subtitle: 'Жареная барабуля, рапаны, фирменный шницель «Пешков» и поке' },
+            { id: 'sides', name: 'Гарниры', icon: '🥔', subtitle: 'Картофель фри, нежное пюре, рис и овощи на гриле' },
+            { id: 'dumplings', name: 'Пельмени & Вареники', icon: '🥟', subtitle: 'Горячие домашние пельмени и вареники ручной лепки' },
+            { id: 'burgers', name: 'Бургеры & Пицца', icon: '🍔', subtitle: 'Сочные бургеры на бриоши и ароматная пицца из печи' },
+            { id: 'bread', name: 'Хлеб', icon: '🥖', subtitle: 'Свежая фокачча с песто, сыром и солодовые булочки' },
+            { id: 'frozen', name: 'Полуфабрикаты', icon: '❄️', subtitle: 'Ручная лепка с собой (500 гр) — 100% натуральный продукт' },
+            { id: 'desserts', name: 'Десерты', icon: '🍰', subtitle: 'Крем-брюле матча, меренговый рулет и классический тирамису' },
+            { id: 'coffee', name: 'Кофе', icon: '☕', subtitle: 'Классика, авторские рафы и освежающий Айс Бамбл' },
+            { id: 'tea', name: 'Чай (800 мл)', icon: '🫖', subtitle: 'Листовой чай и яркие ягодно-фруктовые сборы в чайнике' },
+            { id: 'drinks', name: 'Фреши и Напитки', icon: '🍹', subtitle: 'Свежевыжатые фреши 200 мл, домашние лимонады, мохито и морсы' }
+        ];
+
+        const MENU_ITEMS = [
+            // ЗАВТРАКИ
+            { id: 1, cat: 'breakfast', name: 'Яичница глазунья с ветчиной', weight: '290 гр', price: 380, desc: 'Классическая глазунья из свежих яиц с нежной ветчиной и хрустящим тостом', hit: false },
+            { id: 2, cat: 'breakfast', name: 'Омлет с беконом и адыгейским сыром', weight: '380 гр', price: 450, desc: 'Пышный омлет с поджаристым беконом, мягким адыгейским сыром и зеленью', hit: true },
+            { id: 3, cat: 'breakfast', name: 'Яичница из трех яиц с перцами и бужениной', weight: '270 гр', price: 420, desc: 'Сытный утренний сет с запечёнными перцами и домашней бужениной', hit: false },
+            { id: 4, cat: 'breakfast', name: 'Скрэмбл на бриоше с сыром', weight: '250 гр', price: 380, desc: 'Нежный сливочный скрэмбл на румяной сладковатой булочке бриошь с сыром', hit: false },
+            { id: 5, cat: 'breakfast', name: 'Гречневая каша с уткой и яйцом пашот', weight: '260 гр', price: 420, desc: 'Рассыпчатая гречка с томлёной уткой и бархатным яйцом пашот', hit: true },
+            { id: 6, cat: 'breakfast', name: 'Овсяная каша с вишней и миндалем', weight: '250 гр', price: 230, desc: 'Нежная овсяная каша на молоке с сочной вишней и лепестками миндаля', hit: false },
+            { id: 7, cat: 'breakfast', name: 'Пшенная каша с тыквой и грушей', weight: '220 гр', price: 320, desc: 'Ароматная пшённая каша с карамелизированной тыквой и сладкой грушей', hit: false },
+            { id: 8, cat: 'breakfast', name: 'Рисовая каша с пломбиром и малиной', weight: '230 гр', price: 320, desc: 'Сливочная рисовая каша с тающим шариком пломбира и свежей малиной', hit: true },
+            { id: 9, cat: 'breakfast', name: 'Авокадо тост с зеленым салатом', weight: '150 гр', price: 390, desc: 'Хрустящий тост с кремовым авокадо и миксом свежего зелёного салата', hit: false },
+            { id: 10, cat: 'breakfast', name: 'Сырники с домашним вареньем и сметаной', weight: '220 гр', price: 380, desc: 'Румяные творожные сырники с густой сметаной и ягодным вареньем', hit: true },
+            { id: 11, cat: 'breakfast', name: 'Вареники с клубникой и ванильной сметаной', weight: '250 гр', price: 330, desc: 'Сладкие вареники с ароматной клубникой и нежной ванильной сметаной', hit: false },
+            { id: 12, cat: 'breakfast', name: 'Венская вафля с мороженым и шоколадным сиропом', weight: '140 гр', price: 315, desc: 'Хрустящая венская вафля с шариком мороженого и шоколадным топпингом', hit: false },
+            { id: 13, cat: 'breakfast', name: 'Венская вафля с беконом и яйцом', weight: '200 гр', price: 330, desc: 'Сытная несладкая венская вафля с хрустящим беконом и глазуньей', hit: false },
+            { id: 14, cat: 'breakfast', name: 'Венская вафля с лососем слабой соли', weight: '160 гр', price: 490, desc: 'Фирменная вафля со слабосолёным лососем, творожным кремом и зеленью', hit: true },
+            { id: 15, cat: 'breakfast', name: 'Добавки к завтраку: Авокадо / Буженина', weight: '50 гр', price: 120, desc: 'Дополнительная порция спелого авокадо или домашней буженины к завтраку', hit: false },
+            { id: 16, cat: 'breakfast', name: 'Добавка к завтраку: Креветки / Лосось', weight: '50 гр', price: 325, desc: 'Тигровые креветки (325 ₽) или слабосолёный лосось (355 ₽) к любому блюду', hit: false },
+
+            // ЗАКУСКИ
+            { id: 17, cat: 'snacks', name: 'Сырные палочки', weight: '100 гр', price: 285, desc: 'Хрустящие золотистые сырные палочки с тянущимся сыром внутри', hit: false },
+            { id: 18, cat: 'snacks', name: 'Мини чебуреки со «снежным крабом» и сыром', weight: '100 гр', price: 280, desc: 'Хрустящие мини-чебуреки с нежным снежным крабом и сливочным сыром', hit: true },
+            { id: 19, cat: 'snacks', name: 'Креветки темпура ассорти', weight: '300 гр', price: 955, desc: 'Большая порция тигровых креветок в воздушном хрустящем кляре темпура', hit: true },
+            { id: 20, cat: 'snacks', name: 'Хамса с картофелем и маринованным луком', weight: '200 гр', price: 280, desc: 'Настоящая черноморская хамса с отварным картофелем и красным маринованным луком', hit: true },
+            { id: 21, cat: 'snacks', name: 'Курочка с кунжутом в сладко-остром соусе', weight: '110 гр', price: 350, desc: 'Сочные кусочки куриного филе в пикантной глазури с жареным кунжутом', hit: false },
+
+            // САЛАТЫ
+            { id: 22, cat: 'salads', name: 'Овощной салат', weight: '250 гр', price: 380, desc: 'Свежие кубанские томаты, хрустящие огурцы, сладкий перец, зелень и ароматное масло', hit: false },
+            { id: 23, cat: 'salads', name: 'Хрустящие баклажаны с манго', weight: '230 гр', price: 385, desc: 'Хрустящие кусочки баклажанов со спелым манго, томатами и фирменным соусом', hit: true },
+            { id: 24, cat: 'salads', name: 'Салат с куриной печенью', weight: '250 гр', price: 500, desc: 'Тёплый салат с нежной обжаренной куриной печенью, миксом листьев и заправкой', hit: false },
+            { id: 25, cat: 'salads', name: 'Цезарь с курицей', weight: '200 гр', price: 480, desc: 'Классический Цезарь с обжаренной курочкой, листьями романо, пармезаном и гренками', hit: false },
+            { id: 26, cat: 'salads', name: 'Цезарь с креветками', weight: '200 гр', price: 750, desc: 'Тигровые креветки, хрустящий салат романо, соус Цезарь, черри и сыр пармезан', hit: false },
+            { id: 27, cat: 'salads', name: 'Черноморский с морепродуктами', weight: '200 гр', price: 750, desc: 'Микс черноморских морепродуктов со свежими овощами и лёгкой цитрусовой заправкой', hit: true },
+            { id: 28, cat: 'salads', name: 'Зеленый салат с авокадо', weight: '160 гр', price: 420, desc: 'Спелый авокадо, свежий огурец, бобы эдамаме и микс хрустящей зелени', hit: false },
+
+            // СУПЫ
+            { id: 29, cat: 'soups', name: 'Борщ с говядиной', weight: '250 гр', price: 420, desc: 'Наваристый домашний борщ с говядиной — подаётся с салом и ароматными пампушками', hit: true },
+            { id: 30, cat: 'soups', name: 'Суп лапша куриная по-домашнему', weight: '250 гр', price: 290, desc: 'Золотистый куриный бульон с домашней яичной лапшой, куриным филе и зеленью', hit: false },
+            { id: 31, cat: 'soups', name: 'Уха сливочная', weight: '300 гр', price: 520, desc: 'Нежная сливочная уха по-фински с благородной рыбой, картофелем и укропом', hit: true },
+            { id: 32, cat: 'soups', name: 'Крем-суп грибной', weight: '250 гр', price: 380, desc: 'Бархатный крем-суп из лесных грибов и шампиньонов со сливками и гренками', hit: false },
+
+            // ОСНОВНЫЕ БЛЮДА
+            { id: 33, cat: 'mains', name: 'Котлета по-киевски с картофельным пюре', weight: '330 гр', price: 550, desc: 'Хрустящая куриная котлета с ароматным зелёным маслом внутри и сливочным пюре', hit: false },
+            { id: 34, cat: 'mains', name: 'Медальон из говядины', weight: '160 гр', price: 750, desc: 'Сочный медальон из говяжьей вырезки с перечным соусом и сладким перцем гриль', hit: true },
+            { id: 35, cat: 'mains', name: 'Барабуля жареная', weight: '100 гр', price: 430, desc: 'Легендарная черноморская барабулька, обжаренная до золотистой хрустящей корочки', hit: true },
+            { id: 36, cat: 'mains', name: 'Ребра свиные BBQ', weight: '310 гр', price: 850, desc: 'Томлёные свиные рёбрышки в пряной глазури барбекю с дымным ароматом', hit: false },
+            { id: 37, cat: 'mains', name: 'Спагетти Карбонара', weight: '250 гр', price: 580, desc: 'Классическая итальянская паста с беконом, сливочно-яичным соусом и пармезаном', hit: false },
+            { id: 38, cat: 'mains', name: 'Фетучини с курицей и грибами', weight: '250 гр', price: 550, desc: 'Широкая паста фетучини с нежным куриным филе и шампиньонами в сливочном соусе', hit: false },
+            { id: 39, cat: 'mains', name: 'Поке-боул с курицей терияки', weight: '330 гр', price: 550, desc: 'Рис, курочка в соусе терияки, свежий авокадо, огурец, чука и кунжут', hit: false },
+            { id: 40, cat: 'mains', name: 'Поке-боул с рапанами', weight: '330 гр', price: 750, desc: 'Черноморские рапаны, рис, свежие овощи, авокадо и авторский орехово-цитрусовый соус', hit: true },
+            { id: 41, cat: 'mains', name: 'Поке-боул с рисом и овощами', weight: '280 гр', price: 380, desc: 'Лёгкий сбалансированный боул с рисом, спелым авокадо, эдамаме и свежими овощами', hit: false },
+            { id: 42, cat: 'mains', name: 'Морепродукты с рисом и шпинатом под сырной корочкой', weight: '220 гр', price: 420, desc: 'Запечённые морепродукты в сливочном соусе со шпинатом под румяным сыром', hit: false },
+            { id: 43, cat: 'mains', name: 'Рапаны в сливочном соусе с картофельным пюре', weight: '250 гр', price: 750, desc: 'Нежнейшие черноморские рапаны в сливочно-чесночном соусе с воздушным пюре', hit: true },
+            { id: 44, cat: 'mains', name: 'Куриный шницель «Пешков» с огуречным салатом', weight: '250 гр', price: 450, desc: 'Фирменный большой хрустящий шницель с освежающим битым огуречным салатом', hit: true },
+
+            // ГАРНИРЫ
+            { id: 45, cat: 'sides', name: 'Картофель фри', weight: '150 гр', price: 230, desc: 'Хрустящие золотистые брусочки картофеля с морской солью', hit: false },
+            { id: 46, cat: 'sides', name: 'Картофельное пюре', weight: '150 гр', price: 170, desc: 'Нежное воздушное картофельное пюре на сливочном масле и тёплом молоке', hit: false },
+            { id: 47, cat: 'sides', name: 'Рис отварной', weight: '150 гр', price: 220, desc: 'Рассыпчатый отварной рис, идеально подходящий к рыбе и морепродуктам', hit: false },
+            { id: 48, cat: 'sides', name: 'Овощи на гриле', weight: '200 гр', price: 350, desc: 'Цукини, баклажаны, болгарский перец и шампиньоны, обжаренные на гриле', hit: false },
+
+            // ПЕЛЬМЕНИ & ВАРЕНИКИ
+            { id: 49, cat: 'dumplings', name: 'Пельмени из индейки (готовые)', weight: '200 гр', price: 380, desc: 'Домашние пельмени ручной лепки с диетическим филе индейки, сливочным маслом и зеленью', hit: false },
+            { id: 50, cat: 'dumplings', name: 'Пельмени из свинины и говядины (готовые)', weight: '200 гр', price: 380, desc: 'Классические сочные пельмени ручной лепки с фермерской говядиной и свининой', hit: true },
+            { id: 51, cat: 'dumplings', name: 'Вареники с картофелем (готовые)', weight: '230 гр', price: 320, desc: 'Тонкое домашнее тесто и нежная картофельная начинка со сливочным маслом', hit: false },
+            { id: 52, cat: 'dumplings', name: 'Вареники с вишней (готовые)', weight: '230 гр', price: 330, desc: 'Ароматные вареники с сочной вишней в сладком ягодном соке', hit: false },
+            { id: 53, cat: 'dumplings', name: 'Вареники с клубникой (готовые)', weight: '230 гр', price: 330, desc: 'Нежные вареники со спелой садовой клубникой', hit: false },
+
+            // БУРГЕРЫ & ПИЦЦА
+            { id: 54, cat: 'burgers', name: 'Бургер классический', weight: '300 гр', price: 650, desc: 'Сочная котлета из мраморной говядины, сыр чеддер, маринованные огурцы, томаты и фирменный соус', hit: true },
+            { id: 55, cat: 'burgers', name: 'Бургер с куриной котлетой', weight: '300 гр', price: 420, desc: 'Хрустящая куриная котлета на пышной бриоши со свежими овощами и нежным соусом', hit: false },
+            { id: 56, cat: 'burgers', name: 'Пицца Маргарита', weight: '450 гр', price: 480, desc: 'Тонкое хрустящее тесто, томатный соус из спелых помидоров, тянущаяся моцарелла и базилик', hit: false },
+            { id: 57, cat: 'burgers', name: 'Пицца Пепперони', weight: '450 гр', price: 550, desc: 'Пикантные колбаски пепперони, сыр моцарелла и насыщенный томатный соус', hit: true },
+            { id: 58, cat: 'burgers', name: 'Пицца с ветчиной и грибами', weight: '500 гр', price: 580, desc: 'Сытная пицца с нежной ветчиной, свежими шампиньонами, моцареллой и сливочно-томатной основой', hit: false },
+
+            // ХЛЕБ
+            { id: 59, cat: 'bread', name: 'Фокачча с песто', weight: '280 гр', price: 250, desc: 'Тёплая итальянская лепёшка из печи с ароматным соусом песто и оливковым маслом', hit: false },
+            { id: 60, cat: 'bread', name: 'Фокачча с сыром', weight: '280 гр', price: 350, desc: 'Румяная фокачча с расплавленной моцареллой и душистыми травами', hit: false },
+            { id: 61, cat: 'bread', name: 'Булочка пшеничная солодовая', weight: '30 гр', price: 40, desc: 'Свежеиспечённая ароматная булочка на ржано-пшеничном солоде', hit: false },
+
+            // ПОЛУФАБРИКАТЫ РУЧНОЙ ЛЕПКИ
+            { id: 62, cat: 'frozen', name: 'Пельмени из индейки (заморозка)', weight: '500 гр', price: 420, desc: 'Лепим сами! 100% натуральный продукт из филе индейки в удобной упаковке с собой', hit: false },
+            { id: 63, cat: 'frozen', name: 'Пельмени из свинины и говядины (заморозка)', weight: '500 гр', price: 400, desc: 'Домашние пельмени ручной лепки для быстрого и вкусного ужина дома', hit: true },
+            { id: 64, cat: 'frozen', name: 'Вареники с картофелем (заморозка)', weight: '500 гр', price: 280, desc: 'Натуральные домашние вареники с картофельным пюре ручной лепки', hit: false },
+            { id: 65, cat: 'frozen', name: 'Вареники с клубникой (заморозка)', weight: '500 гр', price: 300, desc: 'Ягодные вареники ручной лепки со сладкой клубникой', hit: false },
+            { id: 66, cat: 'frozen', name: 'Вареники с вишней (заморозка)', weight: '500 гр', price: 300, desc: 'Домашние вареники ручной лепки с цельной вишней', hit: false },
+
+            // ДЕСЕРТЫ
+            { id: 67, cat: 'desserts', name: 'Крем-брюле «матча»', weight: '130 гр', price: 250, desc: 'Нежный французский десерт с японским чаем матча под хрустящей карамельной корочкой', hit: true },
+            { id: 68, cat: 'desserts', name: 'Чизкейк классический', weight: '100 гр', price: 390, desc: 'Классический сливочный чизкейк Нью-Йорк на рассыпчатой песочной основе', hit: false },
+            { id: 69, cat: 'desserts', name: 'Меренговый рулет', weight: '150 гр', price: 350, desc: 'Воздушная хрустящая меренга с нежным сливочно-творожным кремом и свежими ягодами', hit: true },
+            { id: 70, cat: 'desserts', name: 'Штрудель яблочный', weight: '200 гр', price: 380, desc: 'Тёплый слоёный штрудель с пряными яблоками, корицей и изюмом', hit: false },
+            { id: 71, cat: 'desserts', name: 'Наполеон', weight: '130 гр', price: 290, desc: 'Классический слоёный торт с нежным заварным ванильным кремом', hit: false },
+            { id: 72, cat: 'desserts', name: 'Тирамису', weight: '100 гр', price: 380, desc: 'Итальянский десерт с сыром маскарпоне, бисквитом савоярди, эспрессо и какао', hit: false },
+            { id: 73, cat: 'desserts', name: 'Мороженое в ассортименте', weight: '50 гр', price: 115, desc: 'Шарик нежного сливочного, шоколадного или ягодного мороженого на выбор', hit: false },
+
+            // КОФЕ
+            { id: 74, cat: 'coffee', name: 'Эспрессо / Двойной эспрессо', weight: '40/100 мл', price: 120, desc: 'Классический эспрессо (120 ₽) или двойной эспрессо (180 ₽) из свежей обжарки', hit: false },
+            { id: 75, cat: 'coffee', name: 'Американо', weight: '120 мл', price: 150, desc: 'Сбалансированный чёрный кофе с мягкой бархатистой пенкой крема', hit: false },
+            { id: 76, cat: 'coffee', name: 'Капучино / Двойной / На альт. молоке', weight: '200/360 мл', price: 190, desc: 'Классический — 190 ₽, на кокосовом/миндальном — 250 ₽, двойной — 350 ₽', hit: false },
+            { id: 77, cat: 'coffee', name: 'Флэт уайт', weight: '200 мл', price: 280, desc: 'Двойной ристретто с тонким слоем глянцевой микропены', hit: false },
+            { id: 78, cat: 'coffee', name: 'Латте / На альтернативном молоке', weight: '200 мл', price: 210, desc: 'Классический — 210 ₽, на кокосовом или миндальном молоке — 280 ₽', hit: false },
+            { id: 79, cat: 'coffee', name: 'Раф классический / сырный / попкорн / Какао', weight: '150–200 мл', price: 380, desc: 'Авторский раф на выбор — 380 ₽, нежный горячий какао (150 мл) — 260 ₽', hit: true },
+            { id: 80, cat: 'coffee', name: 'Айс Латте / Айс Бамбл кофе', weight: '350 мл', price: 320, desc: 'Айс Латте — 280 ₽, освежающий Айс Бамбл на свежем апельсиновом соке — 320 ₽', hit: true },
+
+            // ЧАЙ (800 МЛ)
+            { id: 81, cat: 'tea', name: 'Чай листовой в чайнике (Ассам / Сенча / Эрл Грей / Жасмин / Молочный улун / Краснополянский)', weight: '800 мл', price: 250, desc: 'Большой чайник ароматного листового или кавказского травяного чая на компанию', hit: false },
+            { id: 82, cat: 'tea', name: 'Авторский чай: Облепиха-апельсин', weight: '800 мл', price: 450, desc: 'Витаминный согревающий сбор из спелой облепихи, апельсина и пряностей', hit: true },
+            { id: 83, cat: 'tea', name: 'Авторский чай: Манго-маракуйя', weight: '800 мл', price: 450, desc: 'Тропический яркий чай с пюре манго и ароматной маракуйей', hit: true },
+            { id: 84, cat: 'tea', name: 'Авторский чай: Смородина с брусничным листом', weight: '800 мл', price: 450, desc: 'Насыщенный ягодный чай из чёрной смородины с таёжным брусничным листом', hit: false },
+            { id: 85, cat: 'tea', name: 'Авторский чай: Мятная малина', weight: '800 мл', price: 450, desc: 'Душистая садовая малина со свежими листьями мяты', hit: false },
+
+            // ФРЕШИ И НАПИТКИ
+            { id: 86, cat: 'drinks', name: 'Фреш 200 мл (Апельсин / Грейпфрут / Микс / Яблоко / Морковь)', weight: '200 мл', price: 290, desc: 'Свежевыжатый витаминный сок на выбор прямо перед подачей', hit: false },
+            { id: 87, cat: 'drinks', name: 'Молочный коктейль (Ваниль / Клубника / Шоколад / Бабл гам)', weight: '300 мл', price: 350, desc: 'Густой освежающий милкшейк на основе пломбира и молока', hit: false },
+            { id: 88, cat: 'drinks', name: 'Мохито б/а (Классический / Клубничный / Ананасовый)', weight: '350 мл', price: 350, desc: 'Освежающий безалкогольный мохито со свежей мятой, лаймом и льдом', hit: true },
+            { id: 89, cat: 'drinks', name: 'Апероль б/а', weight: '350 мл', price: 300, desc: 'Яркий цитрусово-травяной безалкогольный коктейль со льдом и апельсином', hit: false },
+            { id: 90, cat: 'drinks', name: 'Домашний лимонад 350 мл / Графин 1 л', weight: '350 мл / 1 л', price: 300, desc: 'Малина-гранат, цитрусовый, клубника-базилик или малина-грейпфрут-ваниль (350 мл — 300 ₽, 1 л — 560 ₽)', hit: true },
+            { id: 91, cat: 'drinks', name: 'Ягодный морс 200 мл / 1 л', weight: '200 мл / 1 л', price: 90, desc: 'Домашний освежающий ягодный морс (200 мл — 90 ₽, 1 л — 420 ₽)', hit: false },
+            { id: 92, cat: 'drinks', name: 'Вода Дилижан 500 мл (стекло) / Bon Aqua 500 мл', weight: '500 мл', price: 190, desc: 'Минеральная вода Дилижан в стекле (190 ₽) или Bon Aqua газ/негаз (150 ₽)', hit: false },
+            { id: 93, cat: 'drinks', name: 'Rich Кола / Tonic / Bitter (330 мл) / Добрый (500 мл) / BURN', weight: '330–500 мл', price: 210, desc: 'Rich стекло (210 ₽), Добрый Кола/Апельсин/Лимон-лайм 500 мл (170 ₽), BURN (250 ₽), Сок (100/390 ₽)', hit: false }
+        ];
+
+        /* 2. СОСТОЯНИЕ ПРИЛОЖЕНИЯ И УМНЫЙ ПОИСК */
+        let activeCategory = 'all';
+        let searchQuery = '';
+        let cart = [];
+
+        const EN_TO_RU_MAP = {
+            'q':'й','w':'ц','e':'у','r':'к','t':'е','y':'н','u':'г','i':'ш','o':'щ','p':'з','[':'х',']':'ъ',
+            'a':'ф','s':'ы','d':'в','f':'а','g':'п','h':'р','j':'о','k':'л','l':'д',';':'ж','\'':'э',
+            'z':'я','x':'ч','c':'с','v':'м','b':'и','n':'т','m':'ь',',':'б','.':'ю'
+        };
+
+        function normalizeText(str) {
+            return str.toLowerCase().replace(/ё/g, 'е').trim();
+        }
+
+        function convertEnToRuLayout(str) {
+            return str.toLowerCase().split('').map(ch => EN_TO_RU_MAP[ch] || ch).join('');
+        }
+
+        function escapeRegExp(string) {
+            return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function highlightMatches(text, query) {
+            if (!query) return text;
+            const normQuery = normalizeText(query);
+            const ruQuery = normalizeText(convertEnToRuLayout(query));
+            const terms = Array.from(new Set([normQuery, ruQuery])).filter(t => t.length > 0);
+            if (terms.length === 0) return text;
+
+            const pattern = new RegExp(`(${terms.map(t => escapeRegExp(t).replace(/е/g, '[её]')).join('|')})`, 'gi');
+            return text.replace(pattern, '<mark class="search-hl">$1</mark>');
+        }
+
+        /* 3. РЕНДЕР КАТЕГОРИЙ И БЛЮД */
+        function renderCategoryTabs() {
+            const container = document.getElementById('categoryTabs');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat.id === activeCategory && !searchQuery;
+                return `
+                    <button type="button"
+                            data-cat-id="${cat.id}"
+                            onclick="selectCategory('${cat.id}', this)"
+                            class="category-pill shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all ${
+                                isActive
+                                    ? 'bg-brand-mint text-brand-navy shadow-md shadow-brand-mint/30 scale-[1.02]'
+                                    : 'bg-white/10 hover:bg-brand-mint/20 text-white border border-brand-mint/25'
+                            }">
+                        <span class="pointer-events-none">${cat.icon}</span>
+                        <span class="pointer-events-none whitespace-nowrap">${cat.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(catId, btnEl) {
+            activeCategory = catId;
+            if (searchQuery) {
+                searchQuery = '';
+                document.getElementById('menuSearchInput').value = '';
+                document.getElementById('clearSearchBtn').classList.add('hidden');
+            }
+            renderCategoryTabs();
+            renderMenuItems();
+
+            if (btnEl) {
+                btnEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+        }
+
+        function selectCategoryFromFooter(catId) {
+            selectCategory(catId);
+            document.getElementById('menu-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function quickSearch(term) {
+            const input = document.getElementById('menuSearchInput');
+            input.value = term;
+            searchQuery = term;
+            document.getElementById('clearSearchBtn').classList.remove('hidden');
+            renderCategoryTabs();
+            renderMenuItems();
+            document.getElementById('menu-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function clearMenuSearch() {
+            const input = document.getElementById('menuSearchInput');
+            input.value = '';
+            searchQuery = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            renderCategoryTabs();
+            renderMenuItems();
+            input.focus();
+        }
+
+        function resetFilters() {
+            activeCategory = 'all';
+            clearMenuSearch();
+        }
+
+        function renderMenuItems() {
+            const grid = document.getElementById('menuGrid');
+            const emptyState = document.getElementById('emptySearchState');
+            const titleEl = document.getElementById('currentCategoryTitle');
+            const subtitleEl = document.getElementById('currentCategorySubtitle');
+            const countInfoEl = document.getElementById('searchCountInfo');
+
+            let filtered = [];
+
+            if (searchQuery.trim().length > 0) {
+                const q1 = normalizeText(searchQuery);
+                const q2 = normalizeText(convertEnToRuLayout(searchQuery));
+
+                filtered = MENU_ITEMS.filter(item => {
+                    const nameNorm = normalizeText(item.name);
+                    const descNorm = normalizeText(item.desc);
+                    const catObj = CATEGORIES.find(c => c.id === item.cat);
+                    const catNorm = catObj ? normalizeText(catObj.name) : '';
+                    return nameNorm.includes(q1) || descNorm.includes(q1) || catNorm.includes(q1) ||
+                           nameNorm.includes(q2) || descNorm.includes(q2);
+                });
+
+                titleEl.textContent = `Результаты поиска: «${searchQuery}»`;
+                subtitleEl.textContent = 'Поиск выполнен по всем категориям меню одновременно';
+                countInfoEl.textContent = `Найдено блюд: ${filtered.length}`;
+            } else {
+                const catObj = CATEGORIES.find(c => c.id === activeCategory) || CATEGORIES[0];
+                titleEl.textContent = catObj.name;
+                subtitleEl.textContent = catObj.subtitle;
+                filtered = activeCategory === 'all'
+                    ? MENU_ITEMS
+                    : MENU_ITEMS.filter(item => item.cat === activeCategory);
+                countInfoEl.textContent = `Позиций в разделе: ${filtered.length}`;
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(item => {
+                const catObj = CATEGORIES.find(c => c.id === item.cat);
+                const inCart = cart.find(c => c.id === item.id);
+                const highlightedName = highlightMatches(item.name, searchQuery);
+                const highlightedDesc = highlightMatches(item.desc, searchQuery);
+
+                return `
+                    <article class="turquoise-glass menu-card rounded-3xl p-5 flex flex-col justify-between h-full">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-brand-mint/15 border border-brand-mint/30 text-[11px] font-bold text-brand-mintLight">
+                                    ${catObj ? catObj.icon + ' ' + catObj.name : ''}
+                                </span>
+                                <div class="flex items-center gap-1.5">
+                                    ${item.hit ? '<span class="px-2 py-0.5 rounded-md bg-brand-mint text-brand-navy text-[10px] font-black uppercase tracking-wider">Хит</span>' : ''}
+                                    <span class="text-xs font-semibold text-white/60">${item.weight}</span>
+                                </div>
+                            </div>
+
+                            <h3 class="text-base sm:text-lg font-extrabold text-white leading-snug mb-2">
+                                ${highlightedName}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-white/75 leading-relaxed mb-4">
+                                ${highlightedDesc}
+                            </p>
+                        </div>
+
+                        <div class="pt-3 border-t border-brand-mint/20 flex items-center justify-between gap-3">
+                            <span class="text-lg sm:text-xl font-black text-brand-mint">${item.price} ₽</span>
+
+                            ${inCart ? `
+                                <div class="flex items-center gap-2 bg-[#111c26]/85 border border-brand-mint/45 rounded-xl px-2 py-1">
+                                    <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-brand-mint hover:text-brand-navy text-white font-bold transition-colors">−</button>
+                                    <span class="text-sm font-extrabold text-white min-w-[1.25rem] text-center">${inCart.qty}</span>
+                                    <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-brand-mint text-brand-navy font-bold hover:bg-brand-mintLight transition-colors">+</button>
+                                </div>
+                            ` : `
+                                <button onclick="addToCart(${item.id})"
+                                        class="px-4 py-2 rounded-xl bg-brand-mint/20 hover:bg-brand-mint text-white hover:text-brand-navy border border-brand-mint/45 font-bold text-xs sm:text-sm transition-all active:scale-95">
+                                    + В заказ
+                                </button>
+                            `}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('menuSearchInput').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (searchQuery.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderCategoryTabs();
+            renderMenuItems();
+        });
+
+        /* 4. КОРЗИНА ПРЕДЗАКАЗА */
+        function addToCart(itemId) {
+            const product = MENU_ITEMS.find(m => m.id === itemId);
+            if (!product) return;
+            const existing = cart.find(c => c.id === itemId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            renderMenuItems();
+            showToast(`Добавлено: ${product.name}`);
+        }
+
+        function changeQty(itemId, delta) {
+            const idx = cart.findIndex(c => c.id === itemId);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+            renderMenuItems();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+            const totalSum = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+            document.getElementById('cartCountBadge').textContent = totalQty;
+            document.getElementById('cartTotalSum').textContent = `${totalSum} ₽`;
+
+            const listEl = document.getElementById('cartItemsList');
+            if (cart.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-12 text-white/60 space-y-2">
+                        <div class="text-3xl">🧺</div>
+                        <p class="text-sm font-semibold">Корзина пока пуста</p>
+                        <p class="text-xs">Выберите понравившиеся блюда из меню</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = cart.map(item => `
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#111c26]/70 border border-brand-mint/25">
+                    <div class="min-w-0">
+                        <div class="text-sm font-bold text-white truncate">${item.name}</div>
+                        <div class="text-xs text-brand-mintLight font-semibold mt-0.5">${item.price} ₽ × ${item.qty} = ${item.price * item.qty} ₽</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-brand-mint hover:text-brand-navy text-white font-bold">−</button>
+                        <span class="text-xs font-extrabold w-5 text-center">${item.qty}</span>
+                        <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-brand-mint text-brand-navy font-bold">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.toggle('hidden');
+            updateCartUI();
+        }
+
+        function submitDemoOrder() {
+            if (cart.length === 0) {
+                showToast('Сначала выберите блюда из меню');
+                return;
+            }
+            const totalSum = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+            cart = [];
+            updateCartUI();
+            renderMenuItems();
+            toggleCart();
+            showToast(`Предзаказ на ${totalSum} ₽ сформирован! Ждём вас на ул. Горького, 9а`);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            const textEl = document.getElementById('toastMessage');
+            textEl.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            clearTimeout(window.toastTimeout);
+            window.toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2600);
+        }
+
+        /* 5. ИНТЕРАКТИВНАЯ КАРТА КВАРТАЛА (ГОРЬКОГО / ГРЕБЕНСКАЯ / АЛЬБАТРОС / ПЕШКОВ) */
+        const MAP_POINTS = {
+            cafe: {
+                icon: '☕',
+                badge: 'Мигающая точка • Кафе',
+                title: 'Стрит-кафе «Пешков»',
+                desc: 'г. Анапа, ул. Горького, 9а — расположено прямо под отелем «Альбатрос» на пересечении с ул. Гребенской.'
+            },
+            hotel: {
+                icon: '🏨',
+                badge: 'Ориентир на перекрёстке',
+                title: 'Отель «Альбатрос»',
+                desc: 'Уютный отель на пересечении улиц Горького и Гребенской. Стрит-кафе «Пешков» находится прямо под ним.'
+            }
+        };
+
+        function selectMapPoint(key) {
+            const data = MAP_POINTS[key];
+            if (!data) return;
+            document.getElementById('mapInfoIcon').textContent = data.icon;
+            document.getElementById('mapInfoBadge').textContent = data.badge;
+            document.getElementById('mapInfoTitle').textContent = data.title;
+            document.getElementById('mapInfoDesc').textContent = data.desc;
+        }
+
+        function setMapView(mode) {
+            const schemeBox = document.getElementById('schemeMapContainer');
+            const yandexBox = document.getElementById('yandexMapContainer');
+            const btnScheme = document.getElementById('btnModeScheme');
+            const btnYandex = document.getElementById('btnModeYandex');
+
+            if (mode === 'scheme') {
+                schemeBox.classList.remove('hidden');
+                yandexBox.classList.add('hidden');
+                btnScheme.className = 'px-3.5 py-2 rounded-xl bg-brand-mint text-brand-navy font-bold text-xs sm:text-sm transition-all';
+                btnYandex.className = 'px-3.5 py-2 rounded-xl text-white/80 hover:text-white font-semibold text-xs sm:text-sm transition-all';
+            } else {
+                schemeBox.classList.add('hidden');
+                yandexBox.classList.remove('hidden');
+                btnYandex.className = 'px-3.5 py-2 rounded-xl bg-brand-mint text-brand-navy font-bold text-xs sm:text-sm transition-all';
+                btnScheme.className = 'px-3.5 py-2 rounded-xl text-white/80 hover:text-white font-semibold text-xs sm:text-sm transition-all';
+            }
+        }
+
+        let mapScale = 1;
+        let mapPanX = 0;
+        let mapPanY = 0;
+        let isDraggingMap = false;
+        let dragStartX = 0;
+        let dragStartY = 0;
+
+        function applyMapTransform() {
+            const svg = document.getElementById('anapaQuarterSvg');
+            if (svg) {
+                svg.style.transform = `translate(${mapPanX}px, ${mapPanY}px) scale(${mapScale})`;
+            }
+        }
+
+        function zoomMap(delta) {
+            mapScale = Math.min(2.1, Math.max(0.85, mapScale + delta));
+            applyMapTransform();
+        }
+
+        function resetMapTransform() {
+            mapScale = 1;
+            mapPanX = 0;
+            mapPanY = 0;
+            applyMapTransform();
+            selectMapPoint('cafe');
+        }
+
+        function initInteractiveMapDrag() {
+            const viewport = document.getElementById('interactiveMapViewport');
+            if (!viewport) return;
+
+            viewport.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('button') || e.target.closest('a')) return;
+                isDraggingMap = true;
+                dragStartX = e.clientX - mapPanX;
+                dragStartY = e.clientY - mapPanY;
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (!isDraggingMap) return;
+                mapPanX = Math.max(-180, Math.min(180, e.clientX - dragStartX));
+                mapPanY = Math.max(-120, Math.min(120, e.clientY - dragStartY));
+                applyMapTransform();
+            });
+
+            window.addEventListener('pointerup', () => {
+                isDraggingMap = false;
+            });
+        }
+
+        /* 6. АНИМАЦИЯ ПРИКОСНОВЕНИЙ И КЛИКОВ (RIPPLE EFFECT) */
+        function createTouchRipple(x, y) {
+            const ripple = document.createElement('span');
+            ripple.className = 'click-ripple';
+            const size = 34;
+            ripple.style.width = `${size}px`;
+            ripple.style.height = `${size}px`;
+            ripple.style.left = `${x - size / 2}px`;
+            ripple.style.top = `${y - size / 2}px`;
+            document.body.appendChild(ripple);
+            ripple.addEventListener('animationend', () => ripple.remove());
+        }
+
+        document.addEventListener('pointerdown', (e) => {
+            createTouchRipple(e.clientX, e.clientY);
+        });
+
+        /* 7. ФОНОВЫЙ CANVAS (115 МОРСКИХ ПУЗЫРЬКОВ) */
+        function initBubbleCanvas() {
+            const canvas = document.getElementById('bgCanvas');
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            const mouse = { x: width / 2, y: height / 2, active: false };
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+                mouse.active = true;
+            });
+
+            const BUBBLE_COUNT = 115;
+            const particles = Array.from({ length: BUBBLE_COUNT }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: 2 + Math.random() * 6.5,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: -(0.35 + Math.random() * 0.95),
+                wobbleAmp: 0.4 + Math.random() * 1.1,
+                wobbleSpeed: 0.015 + Math.random() * 0.025,
+                pulse: Math.random() * Math.PI * 2,
+                alpha: 0.22 + Math.random() * 0.48,
+                isBubbleRing: Math.random() > 0.35
+            }));
+
+            function render() {
+                ctx.clearRect(0, 0, width, height);
+
+                const radialGlow = ctx.createRadialGradient(width * 0.5, height * 0.3, 40, width * 0.5, height * 0.5, Math.max(width, height) * 0.85);
+                radialGlow.addColorStop(0, 'rgba(46, 200, 182, 0.10)');
+                radialGlow.addColorStop(0.5, 'rgba(77, 225, 208, 0.04)');
+                radialGlow.addColorStop(1, 'rgba(17, 28, 38, 0.0)');
+                ctx.fillStyle = radialGlow;
+                ctx.fillRect(0, 0, width, height);
+
+                particles.forEach(p => {
+                    p.pulse += p.wobbleSpeed;
+                    p.x += p.vx + Math.sin(p.pulse) * (p.wobbleAmp * 0.32);
+                    p.y += p.vy;
+
+                    if (p.y < -15) {
+                        p.y = height + 15;
+                        p.x = Math.random() * width;
+                    }
+                    if (p.x < -15) p.x = width + 15;
+                    if (p.x > width + 15) p.x = -15;
+
+                    if (mouse.active) {
+                        const dx = mouse.x - p.x;
+                        const dy = mouse.y - p.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 145) {
+                            const force = (145 - dist) / 145;
+                            p.x -= (dx / dist) * force * 2.5;
+                            p.y -= (dy / dist) * force * 2.5;
+                        }
+                    }
+
+                    const dynamicRadius = Math.max(1.2, p.radius + Math.sin(p.pulse) * 0.6);
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, dynamicRadius, 0, Math.PI * 2);
+
+                    if (p.isBubbleRing) {
+                        ctx.strokeStyle = `rgba(77, 225, 208, ${p.alpha})`;
+                        ctx.lineWidth = 1.25;
+                        ctx.stroke();
+                        ctx.fillStyle = `rgba(46, 200, 182, ${p.alpha * 0.28})`;
+                        ctx.fill();
+
+                        ctx.beginPath();
+                        ctx.arc(p.x - dynamicRadius * 0.32, p.y - dynamicRadius * 0.32, dynamicRadius * 0.22, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.95, p.alpha * 1.4)})`;
+                        ctx.fill();
+                    } else {
+                        ctx.fillStyle = `rgba(46, 200, 182, ${p.alpha})`;
+                        ctx.fill();
+                    }
+                });
+
+                requestAnimationFrame(render);
+            }
+            render();
+        }
+
+        /* 8. ГЕНЕРАТИВНЫЙ DEEP HOUSE ПЛЕЕР (122 BPM НА WEB AUDIO API) */
+        let audioCtx = null;
+        let isPlayingMusic = false;
+        let stepTimer = null;
+        let currentStep = 0;
+
+        const CHORDS_M9 = [
+            [174.61, 207.65, 261.63, 311.13, 392.00], // Fm9
+            [138.59, 174.61, 207.65, 261.63, 311.13], // Dbmaj9
+            [116.54, 138.59, 174.61, 207.65, 261.63], // Bbm9
+            [130.81, 155.56, 196.00, 233.08, 293.66]  // Cm9
+        ];
+        const BASS_ROOTS = [87.31, 69.30, 58.27, 65.41];
+
+        function triggerKick(time) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(135, time);
+            osc.frequency.exponentialRampToValueAtTime(42, time + 0.09);
+            osc.frequency.exponentialRampToValueAtTime(32, time + 0.26);
+
+            gain.gain.setValueAtTime(0.55, time);
+            gain.gain.exponentialRampToValueAtTime(0.001, time + 0.28);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(time);
+            osc.stop(time + 0.3);
+        }
+
+        function triggerHat(time, isOpen) {
+            const bufferSize = audioCtx.sampleRate * (isOpen ? 0.16 : 0.045);
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = Math.random() * 2 - 1;
+            }
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'highpass';
+            filter.frequency.value = 7200;
+
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(isOpen ? 0.12 : 0.06, time);
+            gain.gain.exponentialRampToValueAtTime(0.001, time + (isOpen ? 0.15 : 0.04));
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            noise.start(time);
+        }
+
+        function triggerClap(time) {
+            const bufferSize = audioCtx.sampleRate * 0.14;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.035));
+            }
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.value = 1450;
+            filter.Q.value = 1.2;
+
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.18, time);
+            gain.gain.exponentialRampToValueAtTime(0.001, time + 0.13);
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            noise.start(time);
+        }
+
+        function triggerDeepBass(time, freq) {
+            const osc = audioCtx.createOscillator();
+            const sub = audioCtx.createOscillator();
+            const filter = audioCtx.createBiquadFilter();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sawtooth';
+            sub.type = 'sine';
+            osc.frequency.setValueAtTime(freq, time);
+            sub.frequency.setValueAtTime(freq, time);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(420, time);
+            filter.frequency.exponentialRampToValueAtTime(110, time + 0.22);
+
+            gain.gain.setValueAtTime(0.28, time);
+            gain.gain.exponentialRampToValueAtTime(0.001, time + 0.25);
+
+            osc.connect(filter);
+            sub.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(time);
+            sub.start(time);
+            osc.stop(time + 0.26);
+            sub.stop(time + 0.26);
+        }
+
+        function triggerChordStab(time, chordFreqs) {
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(980, time);
+            filter.frequency.exponentialRampToValueAtTime(340, time + 0.35);
+
+            const masterGain = audioCtx.createGain();
+            masterGain.gain.setValueAtTime(0.065, time);
+            masterGain.gain.exponentialRampToValueAtTime(0.001, time + 0.38);
+
+            filter.connect(masterGain);
+            masterGain.connect(audioCtx.destination);
+
+            chordFreqs.forEach(f => {
+                const osc = audioCtx.createOscillator();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(f, time);
+                osc.connect(filter);
+                osc.start(time);
+                osc.stop(time + 0.4);
+            });
+        }
+
+        function runDeepHouseStep() {
+            if (!isPlayingMusic || !audioCtx) return;
+            const now = audioCtx.currentTime;
+            const stepInBar = currentStep % 16;
+            const barIdx = Math.floor(currentStep / 16) % CHORDS_M9.length;
+
+            if (stepInBar % 4 === 0) triggerKick(now);
+            if (stepInBar % 4 === 2) triggerHat(now, true);
+            if (stepInBar % 2 === 1) triggerHat(now, false);
+            if (stepInBar === 4 || stepInBar === 12) triggerClap(now);
+
+            const bassPattern = [0, 3, 6, 10, 14];
+            if (bassPattern.includes(stepInBar)) {
+                const mult = stepInBar === 14 ? 1.5 : 1;
+                triggerDeepBass(now, BASS_ROOTS[barIdx] * mult);
+            }
+
+            if (stepInBar === 0 || stepInBar === 6 || stepInBar === 11) {
+                triggerChordStab(now, CHORDS_M9[barIdx]);
+            }
+
+            currentStep++;
+        }
+
+        function toggleDeepHouseMusic() {
+            const playIcon = document.getElementById('playIcon');
+            const pauseIcon = document.getElementById('pauseIcon');
+            const statusText = document.getElementById('musicStatusText');
+            const eqVis = document.getElementById('eqVisualizer');
+
+            if (!isPlayingMusic) {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                isPlayingMusic = true;
+                currentStep = 0;
+                runDeepHouseStep();
+                stepTimer = setInterval(runDeepHouseStep, 123);
+
+                playIcon.classList.add('hidden');
+                pauseIcon.classList.remove('hidden');
+                eqVis.classList.remove('paused');
+                statusText.textContent = 'Играет • Deep House 122 BPM';
+            } else {
+                isPlayingMusic = false;
+                clearInterval(stepTimer);
+                playIcon.classList.remove('hidden');
+                pauseIcon.classList.add('hidden');
+                eqVis.classList.add('paused');
+                statusText.textContent = 'Пауза • Нажмите Play';
+            }
+        }
+
+        /* ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ */
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCategoryTabs();
+            renderMenuItems();
+            initBubbleCanvas();
+            initInteractiveMapDrag();
+        });
+    </script>
+</body>
+</html>
